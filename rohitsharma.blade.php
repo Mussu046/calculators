@@ -1032,9 +1032,9 @@ hr{border:none;border-top:1px solid var(--border);margin:0}
 
 <!-- ─── SERVICES ─── -->
 {{-- ==================== TAX SERVICES CAROUSEL ==================== --}}
+{{-- ==================== TAX SERVICES CAROUSEL ==================== --}}
 <section id="tax-services-section" style="font-family:'Montserrat',sans-serif;background:#000000;padding:56px 0;width:100%;box-sizing:border-box;">
 
-  {{-- Scoped styles for Owl overrides + keyframes --}}
   <style>
     #tax-services-section {
       width: 100%;
@@ -1061,23 +1061,106 @@ hr{border:none;border-top:1px solid var(--border);margin:0}
       max-width: 600px;
       font-family: 'Montserrat', sans-serif;
     }
+    /* Show subtitle only on desktop */
+    .web-only {
+      display: block;
+    }
+    @media (max-width: 768px) {
+      .web-only {
+        display: none;
+      }
+    }
+
     @keyframes ttc-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
-    #tax-services-section .owl-stage{display:flex!important;align-items:stretch!important;}
-    #tax-services-section .owl-item{display:flex!important;}
-    #tax-services-section .owl-item>div{width:100%;display:flex;}
-    #tax-services-section .owl-nav{display:flex!important;align-items:center;justify-content:center;gap:6px;margin-top:20px!important;}
+    
+    /* Equal height card fixes */
+    #tax-services-section .owl-stage {
+      display: flex !important;
+      align-items: stretch !important;
+    }
+    #tax-services-section .owl-item {
+      display: flex !important;
+      height: auto;
+    }
+    #tax-services-section .owl-item > div {
+      display: flex;
+      width: 100%;
+    }
+    #tax-services-section .ttc-card-wrap {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    
+    #tax-services-section .owl-nav {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 20px !important;
+    }
     #tax-services-section .owl-prev,
-    #tax-services-section .owl-next{width:23px!important;height:23px!important;background:rgba(255,255,255,0.05)!important;border:1px solid rgba(255,255,255,0.1)!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#fff!important;font-size:10px!important;transition:all 0.25s ease!important;line-height:1!important;margin:0!important;}
+    #tax-services-section .owl-next {
+      width: 23px !important;
+      height: 23px !important;
+      background: rgba(255,255,255,0.05) !important;
+      border: 1px solid rgba(255,255,255,0.1) !important;
+      border-radius: 50% !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      color: #fff !important;
+      font-size: 10px !important;
+      transition: all 0.25s ease !important;
+      line-height: 1 !important;
+      margin: 0 !important;
+    }
     #tax-services-section .owl-prev:hover,
-    #tax-services-section .owl-next:hover{background:rgba(79,255,176,0.1)!important;border-color:rgba(79,255,176,0.25)!important;box-shadow:0 0 8px rgba(79,255,176,0.1)!important;}
-    #tax-services-section .owl-dots{display:flex!important;justify-content:center!important;gap:4px!important;margin-top:10px!important;}
-    #tax-services-section .owl-dot span{width:3px!important;height:3px!important;background:rgba(255,255,255,0.15)!important;border-radius:999px!important;transition:all 0.3s ease!important;margin:0!important;}
-    #tax-services-section .owl-dot.active span{background:#4fffb0!important;width:11px!important;box-shadow:0 0 4px rgba(79,255,176,0.4)!important;}
-    #tax-services-section .ttc-tab-body::-webkit-scrollbar{width:2px;}
-    #tax-services-section .ttc-tab-body::-webkit-scrollbar-track{background:transparent;}
-    #tax-services-section .ttc-tab-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:99px;}
-    /* Discount badge color fix (green instead of gold) */
-    #tax-services-section .ttc-card-wrap .discount-badge {
+    #tax-services-section .owl-next:hover {
+      background: rgba(79,255,176,0.1) !important;
+      border-color: rgba(79,255,176,0.25) !important;
+      box-shadow: 0 0 8px rgba(79,255,176,0.1) !important;
+    }
+    /* Disabled nav button styles */
+    #tax-services-section .owl-prev.disabled,
+    #tax-services-section .owl-next.disabled {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+    
+    #tax-services-section .owl-dots {
+      display: flex !important;
+      justify-content: center !important;
+      gap: 4px !important;
+      margin-top: 10px !important;
+    }
+    #tax-services-section .owl-dot span {
+      width: 3px !important;
+      height: 3px !important;
+      background: rgba(255,255,255,0.15) !important;
+      border-radius: 999px !important;
+      transition: all 0.3s ease !important;
+      margin: 0 !important;
+    }
+    #tax-services-section .owl-dot.active span {
+      background: #4fffb0 !important;
+      width: 11px !important;
+      box-shadow: 0 0 4px rgba(79,255,176,0.4) !important;
+    }
+    #tax-services-section .ttc-tab-body::-webkit-scrollbar {
+      width: 2px;
+    }
+    #tax-services-section .ttc-tab-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    #tax-services-section .ttc-tab-body::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.08);
+      border-radius: 99px;
+    }
+    /* Discount badge color (green) */
+    #tax-services-section .discount-badge {
       background: rgba(79,255,176,0.12) !important;
       color: #4fffb0 !important;
       border: 1px solid rgba(79,255,176,0.25) !important;
@@ -1087,21 +1170,21 @@ hr{border:none;border-top:1px solid var(--border);margin:0}
   </style>
 
   <div class="wrap">
-    {{-- ── HEADER (left-aligned, white text) ── --}}
     <div class="section-header">
       <h2 class="section-title">Expert Service Plans</h2>
-      <p class="section-subtitle">Professional tax &amp; compliance services. Transparent pricing, zero surprises.</p>
+      <div class="section-subtitle web-only">
+        Professional tax &amp; compliance services.<br>
+        Transparent pricing, zero surprises.
+      </div>
     </div>
   </div>
 
-  {{-- ── CAROUSEL (full width inside wrap) ── --}}
   <div class="wrap">
     <div id="ttc-slider" class="owl-carousel owl-theme"></div>
   </div>
 
 </section>
 
-{{-- ════════════════ JS ════════════════ --}}
 <script>
 (function(){
 
@@ -1471,7 +1554,7 @@ function buildCard(s, idx){
   var uid = 'ttc'+idx;
   var disc = pct(s);
   return '<div style="width:100%;display:flex;">'+
-    '<div class="ttc-card-wrap" style="background:linear-gradient(180deg,#0c0c0f 0%,#08080a 100%);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;display:flex;flex-direction:column;width:100%;min-height:320px;box-sizing:border-box;font-family:\'Montserrat\',sans-serif;transition:transform 0.35s cubic-bezier(.23,1,.32,1),box-shadow 0.35s ease,border-color 0.3s ease;cursor:default;position:relative;overflow:hidden;"'+
+    '<div class="ttc-card-wrap" style="background:linear-gradient(180deg,#0c0c0f 0%,#08080a 100%);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;display:flex;flex-direction:column;width:100%;box-sizing:border-box;font-family:\'Montserrat\',sans-serif;transition:transform 0.35s cubic-bezier(.23,1,.32,1),box-shadow 0.35s ease,border-color 0.3s ease;cursor:default;position:relative;overflow:hidden;"'+
       ' onmouseenter="this.style.transform=\'translateY(-3px)\';this.style.borderColor=\'rgba(255,255,255,0.14)\';this.style.boxShadow=\'0 10px 30px rgba(0,0,0,0.6),0 0 20px rgba(79,255,176,0.04)\';"'+
       ' onmouseleave="this.style.transform=\'translateY(0)\';this.style.borderColor=\'rgba(255,255,255,0.08)\';this.style.boxShadow=\'none\';">'+
 
@@ -1534,11 +1617,11 @@ if(slider){
   slider.innerHTML = S.map(function(s,i){ return buildCard(s,i); }).join('');
 }
 
-/* ── INIT OWL + TABS ── */
+/* ── INIT OWL + TABS + EDGE DISABLE ── */
 $(function(){
 
-  $('#ttc-slider').owlCarousel({
-    loop       : true,
+  var owl = $('#ttc-slider').owlCarousel({
+    loop       : false,               // ← Disable infinite scroll
     margin     : 20,
     nav        : true,
     dots       : true,
@@ -1551,12 +1634,31 @@ $(function(){
     }
   });
 
+  // Disable prev/next at edges
+  owl.on('changed.owl.carousel', function(event) {
+    var carousel = event.relatedTarget;
+    var current = carousel.current();
+    var total = carousel.items().length;
+    var visible = carousel.settings.items;
+    
+    if (current === 0) {
+      $('.owl-prev').addClass('disabled');
+    } else {
+      $('.owl-prev').removeClass('disabled');
+    }
+    
+    if (current + visible >= total) {
+      $('.owl-next').addClass('disabled');
+    } else {
+      $('.owl-next').removeClass('disabled');
+    }
+  });
+
   /* tab switching */
   $(document).on('click', '.ttc-btn', function(){
     var uid = $(this).data('uid');
     var tab = $(this).data('tab');
 
-    /* button styles */
     $('.ttc-btn[data-uid="'+uid+'"]').each(function(){
       var isActive = $(this).data('tab') === tab;
       $(this).css({
@@ -1566,7 +1668,6 @@ $(function(){
       });
     });
 
-    /* pane visibility */
     $('#'+uid+'-inc, #'+uid+'-exc, #'+uid+'-doc').hide();
     $('#'+uid+'-'+tab).show();
   });
