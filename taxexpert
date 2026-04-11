@@ -1,0 +1,1028 @@
+@extends('front')
+@section('content')
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Tax Company - Tax Experts</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;will-change:auto}
+:root{
+  --black:#000;--deep:#060606;--s1:#0c0c0c;--s2:#141414;--s3:#1c1c1c;
+  --border:rgba(255,255,255,0.07);--border-h:rgba(255,255,255,0.16);
+  --white:#fff;--muted:#888;--dim:#444;
+  --glass:rgba(255,255,255,0.025);--glass-h:rgba(255,255,255,0.06);
+  --ease:cubic-bezier(0.4,0,0.2,1);
+  --spring:cubic-bezier(0.34,1.56,0.64,1);
+  --r:20px;--rs:12px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Montserrat',sans-serif;
+  background:var(--black);color:var(--white);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  overscroll-behavior-y:none;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* ── CURSOR GLOW ── */
+.cursor-glow{
+  position:fixed;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,0.03) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+  transform:translate(-50%,-50%);
+  transition:transform 0.15s var(--ease);
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:52px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;
+  background:rgba(0,0,0,0.82);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid var(--border);
+  transition:background 300ms var(--ease);
+}
+nav.scrolled{background:rgba(0,0,0,0.95)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{
+  width:30px;height:30px;border-radius:9px;
+  background:var(--white);display:flex;align-items:center;justify-content:center;
+  transition:transform 200ms var(--spring);
+}
+.logo:hover .logo-mark{transform:scale(1.1) rotate(-5deg)}
+.logo-text{font-size:16px;font-weight:900;letter-spacing:-1px;color:var(--white)}
+.logo-text span{color:var(--muted);font-weight:400}
+.nav-r{display:flex;align-items:center;gap:18px}
+.nav-links{display:flex;gap:22px}
+.nav-links a{
+  font-size:12px;font-weight:500;color:var(--muted);text-decoration:none;
+  transition:color 180ms var(--ease);position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-2px;left:0;right:0;height:1px;
+  background:var(--white);transform:scaleX(0);
+  transition:transform 220ms var(--ease);transform-origin:left;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-btn{
+  font-size:12px;font-weight:700;color:var(--white);
+  background:rgba(255,255,255,0.08);border:1px solid var(--border-h);
+  padding:8px 20px;border-radius:100px;cursor:pointer;text-decoration:none;
+  transition:all 200ms var(--ease);letter-spacing:.3px;
+}
+.nav-btn:hover{background:var(--white);color:var(--black);transform:scale(1.03)}
+.nav-btn:active{transform:scale(.97)}
+@media(max-width:767px){.nav-links{display:none}}
+
+/* ── HERO ── */
+#hero{
+  min-height:35vh;max-height:430px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  padding:52px 24px 24px;
+}
+@media(min-width:1024px){
+  #hero{
+    min-height:70vh;max-height:none;
+    display:grid;grid-template-columns:1fr 1fr;
+    align-items:center;padding:52px 80px 0;gap:64px;
+  }
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,255,255,0.055) 0%,transparent 65%),
+    radial-gradient(ellipse 40% 30% at 80% 80%,rgba(255,255,255,0.015) 0%,transparent 60%);
+  animation:bgPulse 8s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes bgPulse{0%,100%{opacity:.7}50%{opacity:1}}
+.hero-grain{
+  position:absolute;inset:0;opacity:.025;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size:200px;
+}
+.hero-l{position:relative;z-index:2}
+@media(max-width:1023px){.hero-l{text-align:center;width:100%}}
+
+/* stagger animations */
+.ha{opacity:0;transform:translateY(24px)}
+.ha-1{animation:sUp .55s var(--ease) .04s forwards}
+.ha-2{animation:sUp .55s var(--ease) .12s forwards}
+.ha-3{animation:sUp .55s var(--ease) .2s forwards}
+.ha-4{animation:sUp .55s var(--ease) .28s forwards}
+.ha-5{animation:sUp .55s var(--ease) .36s forwards}
+@keyframes sUp{to{opacity:1;transform:translateY(0)}}
+
+.h-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,0.04);border:1px solid var(--border-h);
+  border-radius:100px;padding:5px 14px 5px 7px;
+  font-size:10px;font-weight:600;color:var(--muted);
+  letter-spacing:.6px;text-transform:uppercase;
+}
+.bdot{
+  width:7px;height:7px;border-radius:50%;background:#4ade80;flex-shrink:0;
+  box-shadow:0 0 8px rgba(74,222,128,.6);
+  animation:dotPop 2.2s ease-in-out infinite;
+}
+@keyframes dotPop{0%,100%{transform:scale(1)}50%{transform:scale(1.6);opacity:.5}}
+
+.h-title{
+  font-size:clamp(26px,5.5vw,58px);
+  font-weight:900;line-height:1.05;letter-spacing:-2.5px;margin-top:13px;
+}
+.h-title em{font-style:normal;color:rgba(255,255,255,.35)}
+.h-sub{font-size:clamp(11px,1.4vw,13px);color:var(--muted);font-weight:500;margin-top:9px;letter-spacing:.3px}
+
+/* search — NO left icon */
+.h-search{position:relative;width:100%;margin-top:16px}
+@media(min-width:1024px){.h-search{max-width:460px}}
+.h-search input{
+  width:100%;padding:13px 20px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);border-radius:100px;
+  color:var(--white);font-family:'Montserrat',sans-serif;
+  font-size:13px;font-weight:500;outline:none;
+  transition:all 220ms var(--ease);
+}
+.h-search input::placeholder{color:var(--dim)}
+.h-search input:focus{
+  border-color:rgba(255,255,255,.28);
+  background:rgba(255,255,255,0.07);
+  box-shadow:0 0 0 4px rgba(255,255,255,.025),0 8px 32px rgba(255,255,255,.05);
+}
+
+.h-ctarow{display:flex;gap:10px;width:100%;margin-top:13px}
+@media(min-width:1024px){.h-ctarow{max-width:460px}}
+.btn-p,.btn-s{
+  flex:1;padding:12px 0;border-radius:100px;
+  font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;
+  cursor:pointer;border:none;transition:all 220ms var(--ease);letter-spacing:.4px;
+}
+.btn-p{background:var(--white);color:var(--black)}
+.btn-p:hover{transform:scale(1.04);box-shadow:0 8px 32px rgba(255,255,255,.2)}
+.btn-p:active{transform:scale(.94)}
+.btn-s{background:transparent;color:var(--white);border:1px solid var(--border-h)}
+.btn-s:hover{background:var(--glass-h);transform:scale(1.04)}
+.btn-s:active{transform:scale(.94)}
+
+/* desktop hero right */
+.hero-r{display:none}
+@media(min-width:1024px){
+  .hero-r{display:block;animation:sUp .55s var(--ease) .14s both}
+}
+.stats-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);border-radius:var(--r);padding:30px;
+  backdrop-filter:blur(20px);
+}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.stat-n{font-size:34px;font-weight:900;letter-spacing:-2px;line-height:1}
+.stat-l{font-size:11px;color:var(--muted);font-weight:500;margin-top:4px}
+.sdiv{height:1px;background:var(--border);margin:24px 0}
+.stats-foot{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);font-weight:600}
+
+/* ── SECTION ── */
+.sec{padding:56px 22px;scroll-margin-top:80px}
+@media(min-width:1024px){.sec{padding:88px 80px}}
+.sec-label{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:7px}
+.sec-title{font-size:clamp(22px,4vw,40px);font-weight:900;letter-spacing:-1.5px}
+.sec-sub{font-size:13px;color:var(--muted);margin-top:7px;font-weight:500}
+.sec-head{margin-bottom:32px}
+
+/* ── CA CARDS ── */
+.ca-card{
+  background:rgba(8,8,8,0.95);
+  border:1px solid var(--border);border-radius:var(--r);
+  padding:18px;position:relative;overflow:hidden;
+  box-shadow:0 10px 40px rgba(0,0,0,.6);
+  opacity:0;transform:translateY(30px) scale(.97);
+  transition:opacity 500ms var(--ease),transform 500ms var(--ease),
+    box-shadow 220ms var(--ease),border-color 220ms var(--ease);
+}
+.ca-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.028) 0%,transparent 55%);
+  pointer-events:none;
+}
+.ca-card.in{opacity:1;transform:none}
+.ca-card:hover{
+  transform:translateY(-8px) scale(1.02);
+  border-color:var(--border-h);
+  box-shadow:0 28px 60px rgba(255,255,255,.07),0 4px 16px rgba(0,0,0,.9);
+}
+
+/* image */
+.cimg{position:relative;border-radius:var(--rs);overflow:hidden;aspect-ratio:4/3;margin-bottom:14px;background:var(--s3)}
+.cavatar{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--s3),var(--s2));
+  font-size:clamp(30px,5vw,42px);font-weight:900;color:var(--dim);letter-spacing:-2px;
+  transition:transform 300ms var(--ease);
+}
+.cavatar-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position: 50% 20%;
+  display:block;
+  transition:transform 300ms var(--ease);
+}
+.ca-card:hover .cavatar-img{
+  transform:scale(1.05);
+}
+.cimg-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 50%);
+  opacity:0;transition:opacity 220ms var(--ease);
+}
+.ca-card:hover .cimg-ov{opacity:1}
+.adot{
+  position:absolute;top:10px;right:10px;
+  width:10px;height:10px;border-radius:50%;background:#4ade80;
+  box-shadow:0 0 12px rgba(74,222,128,.8);
+  animation:dotPop 2.2s ease-in-out infinite;
+}
+.vbadge{
+  position:absolute;bottom:10px;left:10px;
+  display:flex;align-items:center;gap:4px;
+  background:rgba(0,0,0,.8);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.12);border-radius:7px;
+  padding:3px 8px;font-size:9px;font-weight:700;color:var(--white);letter-spacing:.5px;
+}
+.cname{font-size:15px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;gap:6px}
+.ctitle{font-size:11px;color:var(--muted);font-weight:500;margin-top:2px}
+.cmeta{display:flex;align-items:center;gap:12px;margin-top:9px;font-size:11px;color:var(--muted);font-weight:600}
+.cmi{display:flex;align-items:center;gap:4px}
+.ctags{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;padding-bottom:2px}
+.ctags::-webkit-scrollbar{display:none}
+.ctag{
+  flex-shrink:0;font-size:9px;font-weight:700;
+  padding:4px 9px;border-radius:6px;
+  background:var(--s3);border:1px solid var(--border);
+  color:var(--muted);letter-spacing:.3px;text-transform:uppercase;
+  transition:all 200ms var(--ease);
+}
+.ca-card:hover .ctag{border-color:var(--border-h);color:rgba(255,255,255,.8)}
+.cftr{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:12px;padding-top:12px;border-top:1px solid var(--border);
+}
+.cprice{font-size:13px;font-weight:800;letter-spacing:-.5px}
+.cprice span{font-size:10px;color:var(--muted);font-weight:500}
+.cresp{font-size:10px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:4px}
+.cbtns{display:flex;gap:8px;margin-top:12px}
+.cbv,.cbb{
+  flex:1;padding:9px 0;border-radius:100px;
+  font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;
+  cursor:pointer;border:none;transition:all 200ms var(--ease);letter-spacing:.3px;
+}
+.cbv{background:var(--s3);color:var(--white);border:1px solid var(--border)}
+.cbv:hover{border-color:var(--border-h);background:rgba(255,255,255,0.07)}
+.cbv:active,.cbb:active{transform:scale(.94)}
+.cbb{background:var(--white);color:var(--black)}
+.cbb:hover{box-shadow:0 4px 20px rgba(255,255,255,.25);transform:translateY(-2px)}
+
+/* ca slider depth */
+.owl-stage{padding:20px 0 28px!important}
+#caSlider .owl-item{
+  transition:all 300ms var(--ease);
+  will-change:transform,opacity;
+}
+#caSlider .owl-item:not(.center){
+  opacity:.55;transform:scale(.92);
+}
+#caSlider .owl-item.center{
+  opacity:1;transform:scale(1.02);
+}
+.owl-dots{margin-top:10px!important}
+.owl-dot span{
+  background:var(--s3)!important;border:1px solid var(--border)!important;
+  width:8px!important;height:8px!important;
+  transition:all 220ms var(--ease)!important;
+}
+.owl-dot.active span{
+  background:var(--white)!important;border-color:var(--white)!important;
+  width:20px!important;border-radius:4px!important;
+}
+
+/* ca grid desktop */
+.ca-grid{display:none;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(min-width:1280px){.ca-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1024px){.ca-grid{display:grid}.ca-slider{display:none}}
+
+/* ── ADVANTAGE ── */
+#advantage{background:var(--deep);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.adv-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+@media(min-width:1024px){.adv-grid{gap:18px}}
+.adv-card{
+  padding:20px 14px;background:var(--glass);border:1px solid var(--border);
+  border-radius:var(--r);transition:all 220ms var(--ease);
+  opacity:0;transform:translateY(20px) scale(.98);
+  cursor:default;
+  display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+}
+.adv-card.in{opacity:1;transform:none}
+.adv-card:hover{
+  border-color:var(--border-h);background:var(--glass-h);
+  transform:translateY(-6px);
+}
+.adv-card:hover .adv-icon svg{transform:scale(1.14);stroke:var(--white)}
+.adv-icon svg{transition:all 200ms var(--ease);display:block}
+.adv-title{font-size:12px;font-weight:800;letter-spacing:-.3px}
+.adv-desc{font-size:11px;color:var(--muted);font-weight:500;line-height:1.65}
+
+/* mobile: 3×2, hide desc */
+@media(max-width:767px){
+  .adv-card{padding:18px 12px;text-align:center;align-items:center}
+  .adv-desc{display:none}
+  .adv-title{font-size:10px;font-weight:700}
+  .adv-icon svg{width:22px;height:22px}
+}
+@media(min-width:768px){
+  .adv-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ── HOW IT WORKS ── */
+#how{background:var(--black)}
+.hiw-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  position:relative;
+}
+@media(min-width:1024px){
+  .hiw-grid{
+    grid-template-columns:repeat(6,1fr);
+    gap:14px;
+  }
+  /* animated timeline line */
+  .hiw-grid::before{
+    content:'';position:absolute;
+    top:54px;left:4%;right:4%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),rgba(255,255,255,.15),transparent);
+    transform:scaleX(0);transform-origin:left;
+    animation:lineGrow 1.2s var(--ease) .4s forwards;
+  }
+  @keyframes lineGrow{to{transform:scaleX(1)}}
+}
+.hiw-card{
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:var(--r);padding:18px 14px;
+  transition:all 220ms var(--ease);
+  opacity:0;transform:translateY(20px);
+  position:relative;z-index:1;
+}
+.hiw-card.in{opacity:1;transform:none}
+.hiw-card:hover{border-color:var(--border-h);transform:translateY(-5px)}
+@media(min-width:1024px){
+  /* timeline dot above each card */
+  .hiw-card::before{
+    content:'';position:absolute;
+    top:-22px;left:50%;transform:translateX(-50%);
+    width:8px;height:8px;border-radius:50%;
+    background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);
+    transition:all 300ms var(--ease);
+  }
+  .hiw-card.in::before{background:var(--white);box-shadow:0 0 10px rgba(255,255,255,.4)}
+  .hiw-card:hover::before{transform:translateX(-50%) scale(1.4)}
+}
+.hiw-n{font-size:32px;font-weight:900;color:rgba(255,255,255,.05);letter-spacing:-2px;line-height:1;margin-bottom:8px}
+@media(min-width:1024px){.hiw-n{font-size:44px}}
+.hiw-icon{margin-bottom:10px}
+.hiw-icon svg{transition:transform 200ms var(--ease)}
+.hiw-card:hover .hiw-icon svg{transform:scale(1.15) translateY(-2px)}
+.hiw-title{font-size:11px;font-weight:800;letter-spacing:-.2px;margin-bottom:5px}
+@media(min-width:1024px){.hiw-title{font-size:12px}}
+.hiw-desc{font-size:10px;color:var(--muted);font-weight:500;line-height:1.6}
+@media(max-width:767px){.hiw-desc{display:none}}
+
+/* ── TESTIMONIALS ── */
+#testi{background:var(--deep);border-top:1px solid var(--border)}
+#testiSlider .owl-item{
+  transition:all 300ms var(--ease);
+  will-change:transform,opacity;
+}
+#testiSlider .owl-item:not(.center){opacity:.55;transform:scale(.94)}
+#testiSlider .owl-item.center{opacity:1;transform:scale(1.02)}
+.tcard{
+  background:rgba(255,255,255,0.025);border:1px solid var(--border);
+  border-radius:var(--r);padding:24px;
+  transition:all 220ms var(--ease);
+}
+.tcard:hover{
+  transform:translateY(-4px) rotate(-.4deg);
+  border-color:var(--border-h);
+  box-shadow:0 16px 40px rgba(255,255,255,.04);
+}
+.tcard-stars{display:flex;gap:3px;margin-bottom:13px}
+.tcard-text{font-size:13px;color:var(--muted);font-weight:500;line-height:1.75;font-style:italic;margin-bottom:16px}
+.tcard-auth{display:flex;align-items:center;gap:10px}
+.tava{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--s3);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:var(--muted);flex-shrink:0;
+}
+.tname{font-size:12px;font-weight:700}
+.trole{font-size:10px;color:var(--dim);margin-top:2px}
+
+/* ── FINAL CTA ── */
+#cta{
+  text-align:center;position:relative;overflow:hidden;
+  background:var(--black);border-top:1px solid var(--border);
+}
+#cta::before{
+  content:'';position:absolute;
+  width:800px;height:600px;top:-200px;left:50%;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(255,255,255,0.055) 0%,transparent 65%);
+  pointer-events:none;animation:bgPulse 6s ease-in-out infinite;
+}
+.cta-title{
+  font-size:clamp(30px,6vw,62px);
+  font-weight:900;letter-spacing:-2.5px;margin-bottom:14px;
+  position:relative;z-index:1;
+}
+.cta-sub{font-size:14px;color:var(--muted);margin-bottom:30px;font-weight:500;position:relative;z-index:1}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.cta-p,.cta-s{
+  padding:14px 36px;border-radius:100px;
+  font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;
+  cursor:pointer;border:none;transition:all 220ms var(--ease);letter-spacing:.3px;
+}
+.cta-p{background:var(--white);color:var(--black);animation:ctaPop .5s var(--spring) .6s both}
+.cta-s{background:transparent;color:var(--white);border:1px solid var(--border-h);animation:ctaPop .5s var(--spring) .72s both}
+@keyframes ctaPop{from{opacity:0;transform:scale(.85) translateY(12px)}to{opacity:1;transform:none}}
+.cta-p:hover{transform:scale(1.04);box-shadow:0 12px 40px rgba(255,255,255,.25)}
+.cta-p:active,.cta-s:active{transform:scale(.94)}
+.cta-s:hover{background:var(--glass-h);transform:scale(1.04)}
+
+/* ── FOOTER ── */
+footer{
+  padding:22px 24px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.fcopy{font-size:11px;color:var(--dim);font-weight:500}
+.flinks{display:flex;gap:20px}
+.flinks a{font-size:11px;color:var(--dim);text-decoration:none;transition:color 180ms}
+.flinks a:hover{color:var(--white)}
+
+/* ── SCROLL REVEAL ── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity 550ms var(--ease),transform 550ms var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ── SVG ICON COLORS ── */
+.sg{fill:#f59e0b}
+
+/* ── RIPPLE ── */
+@keyframes ripple{0%{transform:scale(0);opacity:.3}100%{transform:scale(3);opacity:0}}
+.ripple{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,.2);
+  width:60px;height:60px;
+  animation:ripple 600ms var(--ease) forwards;
+  pointer-events:none;margin-left:-30px;margin-top:-30px;
+}
+</style>
+
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAV -->
+
+<!-- HERO -->
+<section id="hero" style="background: radial-gradient(1200px 600px at 20% 10%, rgba(255,255,255,0.06), transparent 60%), radial-gradient(1000px 500px at 80% 90%, rgba(255,255,255,0.04), transparent 60%), #000;">
+
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+
+  <div class="hero-l">
+    <div class="h-badge ha ha-1">
+      <span class="bdot"></span>
+      Trusted by 10,000+ Clients Across India
+    </div>
+
+<h1 class="h-title ha ha-2" 
+    style="color:white; line-height:1.35 !important; letter-spacing:-1px;">
+  <span style="display:block;">Book Consultation</span>
+  <span style="display:block; margin-top:8px; color:rgba(255,255,255,0.4);">
+    For Your Business
+  </span>
+</h1>
+
+    <p class="h-sub ha ha-3" style="color: white">
+      Compare &nbsp;·&nbsp; Choose &nbsp;·&nbsp; Hire
+    </p>
+
+    <div class="h-search ha ha-4">
+      <input type="text" placeholder="Search by service, CA name or city…">
+    </div>
+
+    <div class="h-ctarow ha ha-5">
+<a href="{{ route('boc.step1', ['source' => 'taxexpert-hero']) }}" 
+   class="btn-p" 
+   onclick="addRipple(event,this)"
+   style="display:flex; align-items:center; justify-content:center;">
+   Book Consultation
+</a>
+<a href="{{ route('callback.page', ['source' => 'categories-incometaxfiling']) }}" class="btn-p" style="display:flex; align-items:center; justify-content:center;">
+    Request Callback
+</a>
+    </div>
+  </div>
+
+  <div class="hero-r">
+    <div class="stats-card">
+      <div class="stat-grid">
+        <div><div class="stat-n" data-count="10000">0</div><div class="stat-l">Happy Clients</div></div>
+        <div><div class="stat-n" data-count="500">0</div><div class="stat-l">Tax Expert</div></div>
+        <div><div class="stat-n">4.9★</div><div class="stat-l">Avg Rating</div></div>
+        <div><div class="stat-n">₹999</div><div class="stat-l">Starting Price</div></div>
+      </div>
+
+      <div class="sdiv"></div>
+
+      <div class="stats-foot">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Verified ICAI Members &nbsp;·&nbsp; Zero-Risk Engagement
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- CA PROFILES -->
+<section class="sec" id="profiles" style="padding-top:42px">
+  <div class="sec-head rv">
+    <div class="sec-label" >Expert Network</div>
+    <h2 class="sec-title" style="color: white">Top-Rated Tax Experts</h2>
+    <p class="sec-sub" style="color: white">Verified professionals ready to handle your finances.</p>
+  </div>
+  <div class="ca-slider">
+    <div class="owl-carousel" id="caSlider"></div>
+  </div>
+  <div class="ca-grid" id="caGrid"></div>
+</section>
+
+<!-- OUR ADVANTAGE -->
+<section class="sec" id="advantage">
+  <div class="sec-head rv">
+    <div class="sec-label">Why The Tax Company</div>
+    <h2 class="sec-title"style="color: white">Our Advantage</h2>
+    <p class="sec-sub" style="color: white">Everything you need to file right, fast, and stress-free.</p>
+  </div>
+  <div class="adv-grid" id="advGrid">
+
+    <div class="adv-card">
+      <div class="adv-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></div>
+      <div class="adv-title">Tax Expert Support</div>
+      <div class="adv-desc">500+ ICAI-verified Tax Expert with proven track records across all financial domains.</div>
+    </div>
+
+    <div class="adv-card">
+      <div class="adv-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <div class="adv-title">Lightning Fast</div>
+      <div class="adv-desc">Average response under 10 minutes. Most filings completed within 24 hours.</div>
+    </div>
+
+    <div class="adv-card">
+      <div class="adv-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+      <div class="adv-title">100% Online</div>
+      <div class="adv-desc">No office visits. Share documents securely and track progress from anywhere.</div>
+    </div>
+
+    <div class="adv-card">
+      <div class="adv-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+      <div class="adv-title">Transparent Pricing</div>
+      <div class="adv-desc">Flat fees from ₹999. No hidden charges. Know your cost upfront before committing.</div>
+    </div>
+
+    <div class="adv-card">
+      <div class="adv-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="adv-title">Multi-Domain Experts</div>
+      <div class="adv-desc">ITR, GST, Startups, NRI tax, Compliance, Audit — specialists for every need.</div>
+    </div>
+
+    <div class="adv-card">
+      <div class="adv-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 12 18 15 15"/><line x1="12" y1="12" x2="12" y2="18"/></svg></div>
+      <div class="adv-title">End-to-End Filing</div>
+      <div class="adv-desc">From document collection to acknowledgement — your Tax Expert handles everything.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS — 6-step grid -->
+<section class="sec" id="how">
+  <div class="sec-head rv">
+    <div class="sec-label">Process</div>
+    <h2 class="sec-title" style="color: white">How It Works</h2>
+    <p class="sec-sub" style="color: white">From enquiry to done — fast, simple, stress-free.</p>
+  </div>
+  <div class="hiw-grid">
+
+    <div class="hiw-card">
+      <div class="hiw-n" style="color: grey">01</div>
+      <div class="hiw-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+      <div class="hiw-title">Submit Enquiry</div>
+      <div class="hiw-desc">Tell us your requirement in under 2 minutes.</div>
+    </div>
+
+    <div class="hiw-card">
+      <div class="hiw-n" style="color: grey">02</div>
+      <div class="hiw-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <div class="hiw-title">Free Consultation</div>
+      <div class="hiw-desc">Book consultation. Get advice before committing.</div>
+    </div>
+
+    <div class="hiw-card">
+      <div class="hiw-n" style="color: grey">03</div>
+      <div class="hiw-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="hiw-title">Choose Your Tax Expert</div>
+      <div class="hiw-desc">Compare ratings, pricing and expertise.</div>
+    </div>
+
+    <div class="hiw-card">
+      <div class="hiw-n" style="color: grey">04</div>
+      <div class="hiw-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <div class="hiw-title">Tax Expert Assigned</div>
+      <div class="hiw-desc">Your dedicated Tax Expert is confirmed instantly.</div>
+    </div>
+
+    <div class="hiw-card">
+      <div class="hiw-n" style="color: grey">05</div>
+      <div class="hiw-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <div class="hiw-title">Docs & Filing</div>
+      <div class="hiw-desc">Submit documents. Our Tax Experts files on your behalf.</div>
+    </div>
+
+    <div class="hiw-card">
+      <div class="hiw-n" style="color: grey" >06</div>
+      <div class="hiw-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="hiw-title">Done. Relax.</div>
+      <div class="hiw-desc">You receive the acknowledgement. Sorted.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" id="testi">
+  <div class="sec-head rv">
+    <div class="sec-label">Client Testimonials</div>
+    <h2 class="sec-title" style="color: white">What Clients Say</h2>
+  </div>
+  <div class="owl-carousel" id="testiSlider">
+
+    <div class="tcard">
+      <div class="tcard-stars">
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <p class="tcard-text" style="color: white">"Rohit filed my ITR in under 2 hours and maximised my refund by ₹18,000. Best money I've spent this year."</p>
+      <div class="tcard-auth"><div class="tava">RK</div><div><div class="tname">Rajesh Kumar</div><div class="trole">Software Engineer, Bangalore</div></div></div>
+    </div>
+
+    <div class="tcard">
+      <div class="tcard-stars">
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <p class="tcard-text" style="color: white">"Priya resolved our GST notices with zero penalties. Saved 3 months of back-and-forth with the department."</p>
+      <div class="tcard-auth"><div class="tava">AP</div><div><div class="tname">Amit Patel</div><div class="trole">E-commerce Founder, Surat</div></div></div>
+    </div>
+
+    <div class="tcard">
+      <div class="tcard-stars">
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <p class="tcard-text" style="color: white">"Startup registered in 4 days — Pvt Ltd, GST, Startup India. Ankit made the entire process effortless."</p>
+      <div class="tcard-auth"><div class="tava">NK</div><div><div class="tname">Nandini Krishnan</div><div class="trole">Founder, TechVentures</div></div></div>
+    </div>
+
+    <div class="tcard">
+      <div class="tcard-stars">
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24"><polygon class="sg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <p class="tcard-text" style="color: white">"Managing Indian capital gains as an NRI was a nightmare. Sneha handled everything remotely. Outstanding."</p>
+      <div class="tcard-auth"><div class="tava">VS</div><div><div class="tname">Vijay Subramaniam</div><div class="trole">NRI Client, USA</div></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec" id="cta">
+  <div class="rv">
+    <h2 class="cta-title" style="color: white">Start Your Filing<br>Today</h2>
+    <p class="cta-sub" style="color: white">Connect with a verified Tax Expert in under 10 minutes. No commitment required.</p>
+    <div class="cta-btns">
+<a href="{{ route('boc.step1', ['source' => 'taxexpert-cta']) }}" 
+   class="cta-p">
+   Book Consultation
+</a>
+      <a href="{{ route('callback.page', ['source' => 'categories-incometaxfiling']) }}" class="cta-s">
+    Request Callback
+</a>
+    </div>
+  </div>
+</section>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+<script>
+/* ── CA DATA ── */
+const CAS=[
+  {
+    name:"Rohit Sharma",
+    title:"Senior Tax Consultant",
+    exp:"8+",
+    rating:"4.9",
+    clients:"500+",
+    tags:["ITR Filing","GST","Tax Planning","ROC"],
+    price:"₹999",
+    resp:"10 mins",
+    init:"RS",
+    image:"/images/taxexperts/rohit-sharma.jpg",
+    link:"/tax-expert/rohitsharma"
+  },
+  {
+    name:"Priya Mehta",
+    title:"GST & Compliance Specialist",
+    exp:"3+",
+    rating:"4.8",
+    clients:"300+",
+    tags:["GST Filing","ITC","Notices","Compliance"],
+    price:"₹799",
+    resp:"15 mins",
+    init:"PM",
+    image:"/images/taxexperts/priya-mehta.jpg",
+    link:"/tax-expert/priyamehta"
+  },
+  {
+    name:"Ankit Agarwal",
+    title:"Startup & Business Consultant",
+    exp:"6+",
+    rating:"4.9",
+    clients:"200+",
+    tags:["Company Reg","LLP","OPC","Startup India"],
+    price:"₹1499",
+    resp:"20 mins",
+    init:"AA",
+    image:"/images/taxexperts/ankita-garwal.jpg",
+    link:"/tax-expert/ankitagarwal"
+  },
+  {
+    name:"Sneha Iyer",
+    title:"Income Tax Specialist",
+    exp:"4+",
+    rating:"4.8",
+    clients:"400+",
+    tags:["NRI Tax","Capital Gains","ITR","Refunds"],
+    price:"₹999",
+    resp:"12 mins",
+    init:"SI",
+    image:"/images/taxexperts/sneha-iyer.jpg",
+    link:"/tax-expert/snehaiyer"
+  },
+  {
+    name:"Rahul Jain",
+    title:"Compliance & Audit Expert",
+    exp:"3+",
+    rating:"4.7",
+    clients:"150+",
+    tags:["ROC Filing","Audit","Company Law"],
+    price:"₹1299",
+    resp:"25 mins",
+    init:"RJ",
+    image:"/images/taxexperts/rahul-jain.jpg",
+    link:"/tax-expert/rahuljain"
+  },
+  {
+    name:"Kavita Gupta",
+    title:"Tax Planning Advisor",
+    exp:"3+",
+    rating:"4.8",
+    clients:"500+",
+    tags:["Tax Planning","Investment","HNI","ITR"],
+    price:"₹1199",
+    resp:"18 mins",
+    init:"KG",
+    image:"/images/taxexperts/kavita-gupta.jpg",
+    link:"/tax-expert/kavithaguptha"
+  },
+  {
+    name:"Nikhil Shah",
+    title:"GST & Business Consultant",
+    exp:"3+",
+    rating:"4.7",
+    clients:"180+",
+    tags:["GST Advisory","Notices","Business Tax"],
+    price:"₹899",
+    resp:"10 mins",
+    init:"NS",
+    image:"/images/taxexperts/nikhil-shah.jpg",
+    link:"/tax-expert/nikhilshah"
+  },
+  {
+    name:"Pooja Reddy",
+    title:"SME Tax Specialist",
+    exp:"2+",
+    rating:"4.6",
+    clients:"100+",
+    tags:["GST","Bookkeeping","Compliance","ITR"],
+    price:"₹699",
+    resp:"30 mins",
+    init:"PR",
+    image:"/images/taxexperts/pooja-reddy.jpg",
+    link:"/tax-expert/poojareddy"
+  },
+  {
+    name:"Aditya Verma",
+    title:"Corporate Tax Advisor",
+    exp:"2+",
+    rating:"4.7",
+    clients:"80+",
+    tags:["Corporate Tax","ROC","Compliance"],
+    price:"₹1499",
+    resp:"20 mins",
+    init:"AV",
+    image:"/images/taxexperts/aditya-varma.jpg",
+    link:"/tax-expert/adityaverma"
+  },
+  {
+    name:"Neha Kulkarni",
+    title:"Tax & Compliance Expert",
+    exp:"2+",
+    rating:"4.8",
+    clients:"120+",
+    tags:["ITR","GST","Tax Notices","Advisory"],
+    price:"₹799",
+    resp:"15 mins",
+    init:"NK",
+    image:"/images/taxexperts/neha-kulkarni.jpg",
+    link:"/tax-expert/nehakulkarni"
+  }
+];
+
+/* ── SVGs ── */
+const STAR='<svg width="12" height="12" viewBox="0 0 24 24"><polygon fill="#f59e0b" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+const CHECK='<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+const BOLT='<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+const BRIEF='<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>';
+const USER='<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+
+function mkCard(ca){
+  return `<div class="ca-card" onclick="window.location.href='${ca.link}'" style="cursor:pointer">
+
+    <div class="cimg">
+      <img src="${ca.image}" class="cavatar-img">
+      <div class="cimg-ov"></div>
+      <div class="adot"></div>
+      <div class="vbadge">${CHECK} Verified</div>
+    </div>
+
+    <div class="cname">${ca.name}${CHECK}</div>
+    <div class="ctitle">${ca.title}</div>
+
+    <div class="cmeta">
+      <div class="cmi">${STAR}<span style="color:#f59e0b;font-size:11px">${ca.rating}</span></div>
+      <div class="cmi">${BRIEF}${ca.exp} Yrs</div>
+      <div class="cmi">${USER}${ca.clients}</div>
+    </div>
+
+    <div class="ctags">${ca.tags.map(t=>`<span class="ctag">${t}</span>`).join('')}</div>
+
+    <div class="cftr">
+      <div class="cprice">${ca.price} <span>Starting</span></div>
+      <div class="cresp">${BOLT}${ca.resp}</div>
+    </div>
+
+    <div class="cbtns">
+      <button class="cbv" onclick="event.stopPropagation(); window.location.href='${ca.link}'">View Profile</button>
+<button class="cbb" 
+  onclick="event.stopPropagation(); 
+           window.location.href='{{ route('boc.step1', ['source' => 'taxexpert-card']) }}';
+           addRipple(event,this)">
+  Book Now
+</button>
+    </div>
+
+  </div>`;
+}
+
+/* ── RIPPLE ── */
+function addRipple(e,el){
+  const r=document.createElement('span');
+  r.className='ripple';
+  const rect=el.getBoundingClientRect();
+  r.style.left=(e.clientX-rect.left)+'px';
+  r.style.top=(e.clientY-rect.top)+'px';
+  el.style.position='relative';el.style.overflow='hidden';
+  el.appendChild(r);
+  setTimeout(()=>r.remove(),650);
+}
+
+/* ── COUNTER ANIMATION ── */
+function animateCounter(el,target,suffix=''){
+  let start=0,duration=1800,step=target/duration*16;
+  const run=()=>{
+    start=Math.min(start+step,target);
+    el.textContent=(start>=1000?(start/1000).toFixed(1)+'K':Math.floor(start))+suffix;
+    if(start<target)requestAnimationFrame(run);
+  };
+  requestAnimationFrame(run);
+}
+
+/* ── CURSOR GLOW ── */
+const glow=document.getElementById('cursorGlow');
+window.addEventListener('mousemove',e=>{
+  glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';
+});
+
+/* ── SCROLL NAV ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);
+});
+
+/* ── INIT ── */
+$(function(){
+  // Cards
+  CAS.forEach(ca=>{
+    $('#caSlider').append(mkCard(ca));
+    $('#caGrid').append(mkCard(ca));
+  });
+
+  // CA Slider — ALIVE
+  $('#caSlider').owlCarousel({
+    loop:false,margin:14,nav:false,dots:true,
+    center:true,
+    autoplay:false,autoplayTimeout:4000,autoplayHoverPause:true,
+    smartSpeed:600,stagePadding:20,
+    responsive:{0:{items:1.15},480:{items:1.6},768:{items:2.2}}
+  });
+
+  // Testimonials Slider — center focus
+  $('#testiSlider').owlCarousel({
+    loop:false,margin:16,nav:false,dots:true,
+    center:true,
+    autoplay:false,autoplayTimeout:4500,autoplayHoverPause:true,
+    smartSpeed:600,
+    responsive:{0:{items:1.1},768:{items:2.1},1024:{items:3}}
+  });
+
+  // Scroll Reveal
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('in'),i*55);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.07,rootMargin:'0px 0px -40px 0px'});
+
+  document.querySelectorAll('.rv,.adv-card,.ca-card,.hiw-card').forEach(el=>io.observe(el));
+
+  // Counter
+  const cio=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const t=parseInt(e.target.dataset.count);
+        if(t)animateCounter(e.target,t,'+');
+        cio.unobserve(e.target);
+      }
+    });
+  },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+});
+</script>
+@endsection
