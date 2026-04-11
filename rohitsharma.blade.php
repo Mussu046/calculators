@@ -7,6 +7,14 @@
 <meta name="description" content=" Rohit Sharma - Verified Senior Tax Consultant with 8+ years experience in ITR Filing, GST Compliance, Tax Planning for individuals and businesses across India.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"/>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:auto;overflow-x:hidden}
@@ -810,7 +818,7 @@ hr{border:none;border-top:1px solid var(--border);margin:0}
 <section class="sec reveal-section" id="services">
   <div class="wrap">
     <div class="sec-title">Areas of Expertise</div>
-    <p class="sec-sub">Expertise areas handled by CA Rohit Sharma.</p>
+    <p class="sec-sub">Expertise areas handled by Rohit Sharma.</p>
 
     <div class="services-clean reveal-stagger">
 
@@ -1020,10 +1028,554 @@ hr{border:none;border-top:1px solid var(--border);margin:0}
   </div>
 </section>
 
-
+<div class="wrap"><hr></div>
 
 <!-- ─── SERVICES ─── -->
+{{-- ==================== TAX SERVICES CAROUSEL ==================== --}}
+<section id="tax-services-section" style="font-family:'Montserrat',sans-serif;background:#000000;padding:56px 0;width:100%;box-sizing:border-box;">
 
+  {{-- Scoped styles for Owl overrides + keyframes --}}
+  <style>
+    #tax-services-section {
+      width: 100%;
+      padding: 56px 0;
+    }
+    #tax-services-section .section-header {
+      margin-bottom: 28px;
+    }
+    #tax-services-section .section-title {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin: 0 0 16px 0;
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.1;
+    }
+    #tax-services-section .section-subtitle {
+      font-size: 14px;
+      color: rgba(255,255,255,0.75);
+      font-weight: 400;
+      line-height: 1.6;
+      margin: 0;
+      max-width: 600px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    @keyframes ttc-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+    #tax-services-section .owl-stage{display:flex!important;align-items:stretch!important;}
+    #tax-services-section .owl-item{display:flex!important;}
+    #tax-services-section .owl-item>div{width:100%;display:flex;}
+    #tax-services-section .owl-nav{display:flex!important;align-items:center;justify-content:center;gap:6px;margin-top:20px!important;}
+    #tax-services-section .owl-prev,
+    #tax-services-section .owl-next{width:23px!important;height:23px!important;background:rgba(255,255,255,0.05)!important;border:1px solid rgba(255,255,255,0.1)!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#fff!important;font-size:10px!important;transition:all 0.25s ease!important;line-height:1!important;margin:0!important;}
+    #tax-services-section .owl-prev:hover,
+    #tax-services-section .owl-next:hover{background:rgba(79,255,176,0.1)!important;border-color:rgba(79,255,176,0.25)!important;box-shadow:0 0 8px rgba(79,255,176,0.1)!important;}
+    #tax-services-section .owl-dots{display:flex!important;justify-content:center!important;gap:4px!important;margin-top:10px!important;}
+    #tax-services-section .owl-dot span{width:3px!important;height:3px!important;background:rgba(255,255,255,0.15)!important;border-radius:999px!important;transition:all 0.3s ease!important;margin:0!important;}
+    #tax-services-section .owl-dot.active span{background:#4fffb0!important;width:11px!important;box-shadow:0 0 4px rgba(79,255,176,0.4)!important;}
+    #tax-services-section .ttc-tab-body::-webkit-scrollbar{width:2px;}
+    #tax-services-section .ttc-tab-body::-webkit-scrollbar-track{background:transparent;}
+    #tax-services-section .ttc-tab-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:99px;}
+    /* Discount badge color fix (green instead of gold) */
+    #tax-services-section .ttc-card-wrap .discount-badge {
+      background: rgba(79,255,176,0.12) !important;
+      color: #4fffb0 !important;
+      border: 1px solid rgba(79,255,176,0.25) !important;
+      box-shadow: 0 0 8px rgba(79,255,176,0.15) !important;
+      font-weight: 600 !important;
+    }
+  </style>
+
+  <div class="wrap">
+    {{-- ── HEADER (left-aligned, white text) ── --}}
+    <div class="section-header">
+      <h2 class="section-title">Expert Service Plans</h2>
+      <p class="section-subtitle">Professional tax &amp; compliance services. Transparent pricing, zero surprises.</p>
+    </div>
+  </div>
+
+  {{-- ── CAROUSEL (full width inside wrap) ── --}}
+  <div class="wrap">
+    <div id="ttc-slider" class="owl-carousel owl-theme"></div>
+  </div>
+
+</section>
+
+{{-- ════════════════ JS ════════════════ --}}
+<script>
+(function(){
+
+/* ── SERVICE DATA ── */
+var S = [ 
+{n:"ITR-1 Return Filing",        sf:"Salaried individuals",          el:"Income up to ₹50L, no capital gains",     p:1499,  m:3000,  t:"1–2 Working Days",    cta:"File ITR Now",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"ITR-2 Return Filing",        sf:"Investors & high income",        el:"Capital gains or income above ₹50L",      p:1999,  m:4000,  t:"1–2 Working Days",    cta:"File ITR Now",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"ITR-3 Return Filing",        sf:"Business owners & professionals",el:"Business or professional income",          p:2499,  m:6000,  t:"2–3 Working Days",    cta:"File ITR Now",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"ITR-4 Presumptive Filing",   sf:"Freelancers & small businesses", el:"Presumptive income up to ₹50L",           p:1499,  m:4000,  t:"1–2 Working Days",    cta:"File ITR Now",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"Revised Income Tax Return",  sf:"Error correction filers",        el:"Original ITR filed with mistakes",         p:1499,  m:3500,  t:"1–2 Working Days",    cta:"Revise ITR",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"Belated Income Tax Return",  sf:"Late taxpayers",                  el:"Missed ITR deadline filing",              p:1499,  m:3500,  t:"1–2 Working Days",    cta:"File Belated ITR",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"Updated ITR (ITR-U)",        sf:"Non-filers / corrections",       el:"Update within 2 years allowed",           p:1999,  m:5000,  t:"2–3 Working Days",    cta:"Update ITR",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  /* Tax Notices */
+  {n:"Income Tax Notice Reply",    sf:"Notice recipients",               el:"Received IT department notice",           p:2999,  m:8000,  t:"3–5 Working Days",    cta:"Resolve Notice",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"Scrutiny Assistance",        sf:"Scrutiny cases",                  el:"Case selected for scrutiny",              p:4999,  m:12000, t:"5–7 Working Days",    cta:"Get Assistance",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"Defective Return Notice Reply",sf:"ITR error cases",               el:"Notice u/s 139(9) received",              p:1999,  m:5000,  t:"2–3 Working Days",    cta:"Resolve Notice",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"Income Tax Refund Assistance",sf:"Refund pending users",           el:"Refund stuck or delayed",                 p:999,   m:3000,  t:"2–3 Working Days",    cta:"Track Refund",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"PAN Aadhaar Linking",        sf:"PAN holders",                     el:"Link before deadline",                    p:499,   m:1000,  t:"1 Day",               cta:"Link PAN Aadhaar",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  /* Government Certificates (Individual) */
+  {n:"PAN Card Application",       sf:"New applicants",                  el:"No PAN issued earlier",                   p:699,   m:2000,  t:"3–5 Working Days",    cta:"Apply PAN",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"PAN Card Correction",        sf:"PAN holders",                     el:"Update name / DOB / details",             p:699,   m:2000,  t:"3–5 Working Days",    cta:"Correct PAN",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"Aadhaar Update Assistance",  sf:"Aadhaar holders",                 el:"Update mobile / address",                 p:699,   m:2000,  t:"3–5 Working Days",    cta:"Update Aadhaar",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"Income Certificate Application",sf:"Low income individuals",       el:"State income proof needed",               p:1499,  m:2500,  t:"3–7 Working Days",    cta:"Apply Certificate",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"Domicile Certificate Application",sf:"Residents",                  el:"State residence proof needed",            p:999,   m:2500,  t:"3–7 Working Days",    cta:"Apply Certificate",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"Digital Signature Certificate",sf:"Businesses & professionals",    el:"Required for filings / signing",          p:1499,  m:3000,  t:"1 Working Day",       cta:"Get DSC",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  /* NRI Tax Services */
+  {n:"NRI Income Tax Return Filing",sf:"NRIs earning in India",          el:"Income taxable in India",                 p:3499,  m:8000,  t:"2–3 Working Days",    cta:"File NRI ITR",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"NRI Capital Gain Tax Filing", sf:"NRI property sellers",           el:"Capital gains on sale",                   p:4499,  m:10000, t:"3–5 Working Days",    cta:"File Capital Gains",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"Lower TDS Certificate",       sf:"NRIs with high TDS",             el:"Apply for reduced TDS rate",              p:3999,  m:9000,  t:"5–7 Working Days",    cta:"Apply Certificate",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"NRI Property Tax Advisory",   sf:"NRI property owners",            el:"Own / sell property in India",            p:4999,  m:12000, t:"3–5 Working Days",    cta:"Get Advisory",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  /* Investment Taxation */
+  {n:"Capital Gains Tax Calculation",sf:"Investors",                     el:"Asset sale with profit",                  p:1499,  m:3000,  t:"1–2 Working Days",    cta:"Calculate Tax",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"Stock Market Tax Filing",     sf:"Traders & investors",            el:"Stock trading income",                    p:2499,  m:6000,  t:"2–3 Working Days",    cta:"File Stock Taxes",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"Crypto Tax Filing",           sf:"Crypto investors",               el:"Crypto transactions done",                p:2999,  m:8000,  t:"2–3 Working Days",    cta:"File Crypto Tax",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"Rental Income Tax Filing",    sf:"Property owners",                el:"Rental income earned",                    p:1499,  m:4000,  t:"1–2 Working Days",    cta:"File Rental Income",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"Tax Planning Consultation",   sf:"Individuals & HNIs",             el:"Tax saving planning needed",              p:1999,  m:5000,  t:"1–2 Working Days",    cta:"Book Consultation",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  {n:"AIS TIS Tax Analysis",        sf:"All taxpayers",                  el:"AIS / TIS mismatch or review",            p:1499,  m:3000,  t:"1–2 Working Days",    cta:"Analyze Tax Data",
+   inc:["Application preparation support","Government portal filing help","Document verification support","Status tracking till completion","Certificate or filing delivery"],
+   exc:["Government fees if applicable","Legal disputes representation","Department hearing support","Future compliance services","Third party verification"],
+   doc:["PAN card copy","Aadhaar card copy","Mobile and email ID","Bank statement or Form 16","Supporting income proofs"]},
+
+  /* ─── BUSINESS TAXPAYER ─── */
+
+  /* Business Registration */
+  {n:"Private Limited Company Registration",sf:"Startups & founders",   el:"Min 2 directors required",                p:14999, m:25000, t:"7–10 Working Days",   cta:"Register Now",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"LLP Registration",            sf:"Partners & SMEs",                el:"Min 2 partners required",                 p:9999,  m:20000, t:"7–10 Working Days",   cta:"Register LLP",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"One Person Company Registration",sf:"Solo entrepreneurs",          el:"Single director / shareholder",           p:11999, m:22000, t:"7–10 Working Days",   cta:"Register OPC",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Partnership Firm Registration",sf:"Small business partners",       el:"2 or more partners needed",               p:6999,  m:15000, t:"5–7 Working Days",    cta:"Register Firm",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Sole Proprietorship Registration",sf:"Individual business owners", el:"Single owner business setup",             p:3999,  m:8000,  t:"3–5 Working Days",    cta:"Register Now",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Startup India Registration",  sf:"Eligible startups",              el:"DPIIT criteria applicable",               p:8999,  m:10000, t:"3–5 Working Days",    cta:"Register Startup",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  /* Government Certificates (Business) */
+  {n:"GST Registration",            sf:"Businesses & startups",          el:"Turnover above threshold",                p:1499,  m:3000,  t:"3–7 Working Days",    cta:"Register GST",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"MSME Udyam Registration",     sf:"Small businesses",               el:"MSME turnover limits apply",              p:999,   m:2000,  t:"1 Day",               cta:"Register MSME",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Shop & Establishment License",sf:"Shops & offices",                el:"Local state registration needed",         p:3999,  m:7000,  t:"5–10 Working Days",   cta:"Get License",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Import Export Code Registration",sf:"Exporters & traders",         el:"Import / export business required",       p:2499,  m:6000,  t:"2–3 Working Days",    cta:"Get IEC",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"FSSAI Food License Registration",sf:"Food businesses",             el:"Food activity involved",                  p:3999,  m:6000,  t:"7–15 Working Days",   cta:"Get License",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Professional Tax Registration",sf:"Employers & professionals",     el:"State PT applicability",                  p:2499,  m:5000,  t:"3–7 Working Days",    cta:"Register Now",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Labour License Registration", sf:"Contractors & firms",            el:"Contract labour engaged",                 p:7999,  m:12000, t:"7–15 Working Days",   cta:"Get License",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Digital Signature Certificate",sf:"Businesses & directors",        el:"Required for filings",                    p:2999,  m:4000,  t:"1 Day",               cta:"Get DSC",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  /* Trademark & IP */
+  {n:"Trademark Registration",      sf:"Brands & startups",              el:"Unique name / logo required",             p:6999,  m:15000, t:"1–2 Working Days",    cta:"Register Trademark",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Trademark Objection Reply",   sf:"Applicants with objection",      el:"Objection notice received",               p:4999,  m:12000, t:"3–5 Working Days",    cta:"Reply Now",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Trademark Renewal",           sf:"Trademark owners",               el:"Valid trademark expiring",                p:4499,  m:8000,  t:"3–5 Working Days",    cta:"Renew Trademark",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Trademark Assignment",        sf:"Brand owners",                   el:"Ownership transfer needed",               p:6999,  m:15000, t:"5–7 Working Days",    cta:"Transfer Now",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Copyright Registration",      sf:"Content creators",               el:"Original work created",                   p:3999,  m:8000,  t:"5–10 Working Days",   cta:"Register Copyright",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Design Registration",         sf:"Product designers",              el:"New design protection",                   p:7999,  m:15000, t:"7–10 Working Days",   cta:"Register Design",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  /* Tax Filing (Business) */
+  {n:"Income Tax Return Filing",    sf:"Individuals & businesses",       el:"Taxable income earned",                   p:1999,  m:5000,  t:"1–2 Working Days",    cta:"File ITR",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Business Income Tax Filing",  sf:"Business owners",                el:"Business income declared",                p:2999,  m:8000,  t:"2–3 Working Days",    cta:"File Tax",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"GST Return Filing",           sf:"GST registered firms",           el:"Active GST registration",                 p:2499,  m:5000,  t:"Monthly",             cta:"File GST",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"GST Annual Return Filing",    sf:"Businesses under GST",           el:"GST annual filing required",              p:4999,  m:8000,  t:"5–7 Working Days",    cta:"File Annual GST",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"TDS Return Filing",           sf:"Employers & businesses",         el:"TDS deducted on payments",                p:2999,  m:6000,  t:"Quarterly",           cta:"File TDS",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Income Tax Notice Reply",     sf:"Notice recipients",              el:"IT notice received",                      p:4999,  m:10000, t:"3–5 Working Days",    cta:"Resolve Notice",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  /* Compliance Services */
+  {n:"Company Annual Compliance",   sf:"Private companies",              el:"ROC compliance required",                 p:9999,  m:20000, t:"Yearly",              cta:"Get Compliance",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"LLP Annual Compliance",       sf:"LLP entities",                   el:"Annual filing mandatory",                 p:6999,  m:15000, t:"Yearly",              cta:"Get Compliance",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"GST Compliance Management",   sf:"GST businesses",                 el:"Ongoing GST compliance",                  p:7999,  m:15000, t:"Monthly",             cta:"Manage GST",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Accounting & Bookkeeping",    sf:"Businesses & startups",          el:"Regular transactions ongoing",            p:6999,  m:20000, t:"Monthly",             cta:"Get Started",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Payroll Compliance Services", sf:"Employers",                      el:"Employees on payroll",                    p:4999,  m:12000, t:"Monthly",             cta:"Manage Payroll",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"ROC Filing Services",         sf:"Registered companies",           el:"MCA filing required",                     p:3999,  m:10000, t:"5–7 Working Days",    cta:"File ROC",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  /* Business Support */
+  {n:"Business PAN Registration",   sf:"New businesses",                 el:"PAN not yet issued",                      p:1499,  m:3000,  t:"3–5 Working Days",    cta:"Apply PAN",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"TAN Registration",            sf:"Businesses deducting TDS",       el:"TDS deduction applicable",                p:1499,  m:3000,  t:"3–5 Working Days",    cta:"Register TAN",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Current Account Assistance",  sf:"Businesses & startups",          el:"Business bank account needed",            p:2499,  m:5000,  t:"3–7 Working Days",    cta:"Open Account",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Business Plan Preparation",   sf:"Startups & founders",            el:"Funding or planning stage",               p:9999,  m:25000, t:"5–7 Working Days",    cta:"Get Plan",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Virtual CFO Services",        sf:"Growing businesses",             el:"Need financial guidance",                 p:19999, m:60000, t:"Monthly",             cta:"Hire vCFO",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]},
+
+  {n:"Company Name Search",         sf:"Founders & startups",            el:"Name availability check",                 p:1999,  m:5000,  t:"1–2 Working Days",    cta:"Search Name",
+   inc:["Application preparation and review","Government portal filing support","Document verification assistance","Status tracking till completion","Certificate download and delivery"],
+   exc:["Government fees or taxes payment","Legal disputes or litigation help","Department notice handling","Future compliance or renewals","Third party verification services"],
+   doc:["PAN card of applicant or business","Aadhaar card identity verification","Business or residential address proof","Active email and mobile number","Passport size photograph copy"]}
+
+];
+
+/* ── HELPERS ── */
+function fmt(n){ return '₹'+n.toLocaleString('en-IN'); }
+function pct(s){ return Math.round((s.m-s.p)/s.m*100); }
+
+function listRows(arr, type){
+  var icon  = type==='inc'?'✔':type==='exc'?'✖':'📄';
+  var ibg   = type==='inc'?'rgba(0,255,120,0.10)':type==='exc'?'rgba(255,0,0,0.10)':'rgba(120,120,255,0.10)';
+  var icol  = type==='inc'?'#00ff88':type==='exc'?'#ff4d4d':'#7a7aff';
+  var tcol  = type==='inc'?'#d6ffe6':type==='exc'?'#ffd6d6':'#d6d6ff';
+  return arr.map(function(item){
+    return '<li style="display:flex;align-items:flex-start;gap:5px;margin-bottom:5px;font-size:10px;line-height:1.5;color:'+tcol+';font-family:\'Montserrat\',sans-serif;">'+
+      '<span style="width:12px;height:12px;min-width:12px;border-radius:50%;background:'+ibg+';color:'+icol+';display:flex;align-items:center;justify-content:center;font-size:7px;margin-top:1px;">'+icon+'</span>'+
+      '<span>'+item+'</span></li>';
+  }).join('');
+}
+
+function buildCard(s, idx){
+  var uid = 'ttc'+idx;
+  var disc = pct(s);
+  return '<div style="width:100%;display:flex;">'+
+    '<div class="ttc-card-wrap" style="background:linear-gradient(180deg,#0c0c0f 0%,#08080a 100%);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;display:flex;flex-direction:column;width:100%;min-height:320px;box-sizing:border-box;font-family:\'Montserrat\',sans-serif;transition:transform 0.35s cubic-bezier(.23,1,.32,1),box-shadow 0.35s ease,border-color 0.3s ease;cursor:default;position:relative;overflow:hidden;"'+
+      ' onmouseenter="this.style.transform=\'translateY(-3px)\';this.style.borderColor=\'rgba(255,255,255,0.14)\';this.style.boxShadow=\'0 10px 30px rgba(0,0,0,0.6),0 0 20px rgba(79,255,176,0.04)\';"'+
+      ' onmouseleave="this.style.transform=\'translateY(0)\';this.style.borderColor=\'rgba(255,255,255,0.08)\';this.style.boxShadow=\'none\';">'+
+
+    /* top shimmer line */
+    '<div style="position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);border-radius:999px;"></div>'+
+
+    /* price block */
+    '<div style="margin-bottom:7px;">'+
+      '<span style="font-size:9px;color:rgba(255,255,255,0.6);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:2px;font-family:\'Montserrat\',sans-serif;">Starting from</span>'+
+      '<div style="display:flex;align-items:flex-end;gap:5px;flex-wrap:wrap;margin-bottom:2px;">'+
+        '<span style="font-size:20px;font-weight:800;color:#fff;letter-spacing:-0.02em;line-height:1;font-family:\'Montserrat\',sans-serif;">'+fmt(s.p)+'</span>'+
+        '<span style="font-size:10px;color:rgba(255,255,255,0.6);text-decoration:line-through;font-weight:400;margin-bottom:2px;font-family:\'Montserrat\',sans-serif;">'+fmt(s.m)+'</span>'+
+        '<span class="discount-badge" style="display:inline-flex;align-items:center;background:rgba(79,255,176,0.12);border:1px solid rgba(79,255,176,0.25);color:#4fffb0;font-size:9px;font-weight:600;letter-spacing:0.04em;padding:1px 7px;border-radius:999px;margin-bottom:2px;font-family:\'Montserrat\',sans-serif;box-shadow:0 0 8px rgba(79,255,176,0.15);">'+disc+'% OFF</span>'+
+      '</div>'+
+      '<span style="font-size:9px;color:rgba(255,255,255,0.6);font-family:\'Montserrat\',sans-serif;">+ GST applicable</span>'+
+    '</div>'+
+
+    /* suitability */
+    '<div style="margin-bottom:3px;font-size:10px;color:rgba(255,255,255,0.75);font-family:\'Montserrat\',sans-serif;"><strong style="color:#fff;">Suitable for:</strong> '+s.sf+'</div>'+
+    '<div style="margin-bottom:4px;font-size:10px;color:rgba(255,255,255,0.6);font-style:italic;line-height:1.4;font-family:\'Montserrat\',sans-serif;">'+s.el+'</div>'+
+
+    /* turnaround */
+    '<div style="margin-bottom:5px;font-size:9px;color:#4fffb0;font-weight:600;letter-spacing:0.04em;font-family:\'Montserrat\',sans-serif;">&#9201; '+s.t+'</div>'+
+
+    /* divider */
+    '<div style="height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent);margin:2px 0 7px;"></div>'+
+
+    /* title */
+    '<div style="font-size:13px;font-weight:700;color:#fff;letter-spacing:-0.01em;margin-bottom:8px;line-height:1.3;font-family:\'Montserrat\',sans-serif;">'+s.n+'</div>'+
+
+    /* tab switcher */
+    '<div style="display:flex;gap:3px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:999px;padding:3px;margin-bottom:7px;">'+
+      '<button class="ttc-btn" data-uid="'+uid+'" data-tab="inc" style="flex:1;font-size:10px;font-weight:500;color:#fff;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:999px;padding:4px 5px;cursor:pointer;transition:all 0.25s;font-family:\'Montserrat\',sans-serif;white-space:nowrap;">Included</button>'+
+      '<button class="ttc-btn" data-uid="'+uid+'" data-tab="exc" style="flex:1;font-size:10px;font-weight:500;color:#888;background:transparent;border:1px solid transparent;border-radius:999px;padding:4px 5px;cursor:pointer;transition:all 0.25s;font-family:\'Montserrat\',sans-serif;white-space:nowrap;">Not Included</button>'+
+      '<button class="ttc-btn" data-uid="'+uid+'" data-tab="doc" style="flex:1;font-size:10px;font-weight:500;color:#888;background:transparent;border:1px solid transparent;border-radius:999px;padding:4px 5px;cursor:pointer;transition:all 0.25s;font-family:\'Montserrat\',sans-serif;white-space:nowrap;">Documents</button>'+
+    '</div>'+
+
+    /* tab body */
+    '<div class="ttc-tab-body" style="flex:1;overflow-y:auto;overflow-x:hidden;min-height:100px;max-height:100px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.08) transparent;">'+
+      '<ul id="'+uid+'-inc" style="list-style:none;padding:0 2px 0 0;margin:0;">'+listRows(s.inc,'inc')+'</ul>'+
+      '<ul id="'+uid+'-exc" style="display:none;list-style:none;padding:0 2px 0 0;margin:0;">'+listRows(s.exc,'exc')+'</ul>'+
+      '<ul id="'+uid+'-doc" style="display:none;list-style:none;padding:0 2px 0 0;margin:0;">'+listRows(s.doc,'doc')+'</ul>'+
+    '</div>'+
+
+    /* cta */
+    '<div style="margin-top:8px;">'+
+      '<a href="#" style="display:block;width:100%;background:#fff;color:#000;border:none;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:700;text-align:center;cursor:pointer;letter-spacing:0.02em;text-decoration:none;transition:background 0.25s ease,transform 0.2s ease;box-sizing:border-box;font-family:\'Montserrat\',sans-serif;"'+
+        ' onmouseenter="this.style.background=\'#e8e8e8\';this.style.transform=\'translateY(-1px)\';"'+
+        ' onmouseleave="this.style.background=\'#fff\';this.style.transform=\'translateY(0)\';">'+
+        s.cta+' &rarr;'+
+      '</a>'+
+    '</div>'+
+
+  '</div></div>';
+}
+
+/* ── INJECT CARDS ── */
+var slider = document.getElementById('ttc-slider');
+if(slider){
+  slider.innerHTML = S.map(function(s,i){ return buildCard(s,i); }).join('');
+}
+
+/* ── INIT OWL + TABS ── */
+$(function(){
+
+  $('#ttc-slider').owlCarousel({
+    loop       : true,
+    margin     : 20,
+    nav        : true,
+    dots       : true,
+    autoHeight : false,
+    navText    : ['&#8592;','&#8594;'],
+    responsive : {
+      0    : { items: 1 },
+      600  : { items: 2 },
+      1000 : { items: 5 }
+    }
+  });
+
+  /* tab switching */
+  $(document).on('click', '.ttc-btn', function(){
+    var uid = $(this).data('uid');
+    var tab = $(this).data('tab');
+
+    /* button styles */
+    $('.ttc-btn[data-uid="'+uid+'"]').each(function(){
+      var isActive = $(this).data('tab') === tab;
+      $(this).css({
+        background   : isActive ? 'rgba(255,255,255,0.08)' : 'transparent',
+        color        : isActive ? '#fff' : '#888',
+        borderColor  : isActive ? 'rgba(255,255,255,0.18)' : 'transparent'
+      });
+    });
+
+    /* pane visibility */
+    $('#'+uid+'-inc, #'+uid+'-exc, #'+uid+'-doc').hide();
+    $('#'+uid+'-'+tab).show();
+  });
+
+});
+
+})();
+</script>
+{{-- ==================== END TAX SERVICES CAROUSEL ==================== --}}
 
 <div class="wrap"><hr></div>
 
